@@ -297,8 +297,8 @@ streamsec:
     updateStrategy: {}
     image:
       name: runtime-agent
-      tag: 1.8.2
-      digest: sha256:7c9241995868d74ae3659d7f28b16d9992f65dc05423358d5335a209a8e7d02d
+      tag: 1.8.3
+      digest: sha256:e736ef5a1b50a1e31529d06bea30474537686abf5273f85235cdda8b40dc09d3
       pullPolicy: IfNotPresent
 
   # Windows HostProcess runtime agent; see "Windows node pools" in the chart README.
@@ -318,9 +318,9 @@ streamsec:
       # streamsec.runtime_agent_windows.image.name -- Unset = runtime_agent.image.name.
       name:
       # streamsec.runtime_agent_windows.image.tag -- Pinned with `digest`; override both together.
-      tag: 1.8.2-windows
+      tag: 1.8.3-windows
       # streamsec.runtime_agent_windows.image.digest -- The -windows image's digest (mark-stable).
-      digest: sha256:f12fb9fa65c691ea30778283252439b3eb76505a88397948d146e345e3866641
+      digest: sha256:aecef359cbaf5d3b6c3bd94efb8fb71f14ebacfba18a7292aa95892f027258ae
       # streamsec.runtime_agent_windows.image.pullPolicy -- Unset = runtime_agent.image.pullPolicy.
       pullPolicy:
 
