@@ -327,6 +327,11 @@ streamsec:
   env:
     LOGLEVEL: INFO
     DEBUG: 'false'
+    # CLUSTER_ID -- Set this on EKS when pods cannot reach the EC2 metadata service (IMDSv2 with
+    # hop limit 1): the agent then has no cluster identity, its acknowledge gets 422
+    # "cluster not registered" and the cluster is never created. Use the cluster ARN,
+    # e.g. arn:aws:eks:<region>:<account-id>:cluster/<cluster-name> (no metadata lookup needed).
+    # Alternative: raise the node launch template's metadata hop limit to 2.
     CLUSTER_ID:  # "" 
     CLUSTER_NAME:  # "" 
     ACCOUNT_ID:  # "" 
