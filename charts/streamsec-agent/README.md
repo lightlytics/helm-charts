@@ -186,7 +186,7 @@ Notes:
 | streamsec.runtime_agent.nodeSelector | object | `{}` |  |
 | streamsec.runtime_agent.resources.limits.memory | string | `"1Gi"` |  |
 | streamsec.runtime_agent.resources.requests.cpu | string | `"100m"` |  |
-| streamsec.runtime_agent.resources.requests.memory | string | `"128Mi"` |  |
+| streamsec.runtime_agent.resources.requests.memory | string | `"256Mi"` |  |
 | streamsec.runtime_agent.tolerations[0].operator | string | `"Exists"` |  |
 | streamsec.runtime_agent.updateStrategy | object | `{}` |  |
 | streamsec.runtime_agent_windows.enabled | bool | `false` | Deploy the Windows HostProcess DaemonSet. |
