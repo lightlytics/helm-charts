@@ -294,6 +294,8 @@ streamsec:
       requests:
         cpu: 100m
         memory: 128Mi
+      limits:
+        memory: 1Gi
     updateStrategy: {}
     image:
       name: runtime-agent
