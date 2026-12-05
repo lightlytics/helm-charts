@@ -65,6 +65,8 @@ updateStrategy falls back to the global updateStrategy, as on the Linux DaemonSe
 {{- range $k := list "affinity" "tolerations" "priorityClassName" "resources" -}}
 {{- if and (hasKey $win $k) (not (kindIs "invalid" (index $win $k))) -}}
 {{- $_ := set $out $k (index $win $k) -}}
+{{- else if eq $k "resources" -}}
+{{- $_ := set $out $k (include "streamsec.runtimeAgentResources" $ | fromYaml) -}}
 {{- else -}}
 {{- $_ := set $out $k (index $lin $k) -}}
 {{- end -}}
@@ -233,14 +235,17 @@ Returns the configured name only when priorityClass.enabled is true, otherwise e
 {{- end -}}
 {{/*
 streamsec.memoryBytes: a Kubernetes memory quantity (e.g. 512Mi, 1Gi, 1500M,
-268435456) in bytes, for comparing two quantities.
+2e9, 268435456) in bytes, for comparing two quantities; empty when it is not
+a quantity.
 */}}
 {{- define "streamsec.memoryBytes" -}}
 {{- $q := toString . -}}
-{{- $num := regexFind "^[0-9.]+" $q -}}
+{{- $num := regexFind "^([0-9]+[.]?[0-9]*|[.][0-9]+)([eE][-+]?[0-9]+)?" $q -}}
 {{- $unit := trimPrefix $num $q -}}
-{{- $mult := get (dict "" 1 "Ki" 1024 "Mi" 1048576 "Gi" 1073741824 "Ti" 1099511627776 "K" 1000 "M" 1000000 "G" 1000000000 "T" 1000000000000) $unit | default 1 -}}
-{{- mulf (float64 $num) $mult -}}
+{{- $mults := dict "" 1 "m" 0.001 "k" 1e3 "M" 1e6 "G" 1e9 "T" 1e12 "P" 1e15 "E" 1e18 "Ki" 1024 "Mi" 1048576 "Gi" 1073741824 "Ti" 1099511627776 "Pi" 1125899906842624 "Ei" 1152921504606846976 -}}
+{{- if and $num (hasKey $mults $unit) -}}
+{{- mulf (float64 $num) (get $mults $unit) -}}
+{{- end -}}
 {{- end -}}
 
 {{/*
@@ -250,10 +255,12 @@ raises only the request (the chart sets a default limit) still renders a valid
 pod.
 */}}
 {{- define "streamsec.runtimeAgentResources" -}}
-{{- $res := deepCopy .Values.streamsec.runtime_agent.resources -}}
+{{- $res := deepCopy (.Values.streamsec.runtime_agent.resources | default dict) -}}
 {{- $req := dig "requests" "memory" "" $res -}}
 {{- $lim := dig "limits" "memory" "" $res -}}
-{{- if and $req $lim (gt (float64 (include "streamsec.memoryBytes" $req)) (float64 (include "streamsec.memoryBytes" $lim))) -}}
+{{- $reqB := include "streamsec.memoryBytes" $req -}}
+{{- $limB := include "streamsec.memoryBytes" $lim -}}
+{{- if and $reqB $limB (gt (float64 $reqB) (float64 $limB)) -}}
 {{- $_ := set $res.limits "memory" $req -}}
 {{- end -}}
 {{- toYaml $res -}}
