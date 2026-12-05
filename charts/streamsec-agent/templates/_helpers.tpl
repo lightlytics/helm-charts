@@ -231,3 +231,30 @@ Returns the configured name only when priorityClass.enabled is true, otherwise e
 {{- .Values.streamsec.priorityClass.name -}}
 {{- end -}}
 {{- end -}}
+{{/*
+streamsec.memoryBytes: a Kubernetes memory quantity (e.g. 512Mi, 1Gi, 1500M,
+268435456) in bytes, for comparing two quantities.
+*/}}
+{{- define "streamsec.memoryBytes" -}}
+{{- $q := toString . -}}
+{{- $num := regexFind "^[0-9.]+" $q -}}
+{{- $unit := trimPrefix $num $q -}}
+{{- $mult := get (dict "" 1 "Ki" 1024 "Mi" 1048576 "Gi" 1073741824 "Ti" 1099511627776 "K" 1000 "M" 1000000 "G" 1000000000 "T" 1000000000000) $unit | default 1 -}}
+{{- mulf (float64 $num) $mult -}}
+{{- end -}}
+
+{{/*
+streamsec.runtimeAgentResources: runtime_agent.resources with the memory limit
+raised to the memory request when the request is higher, so a values file that
+raises only the request (the chart sets a default limit) still renders a valid
+pod.
+*/}}
+{{- define "streamsec.runtimeAgentResources" -}}
+{{- $res := deepCopy .Values.streamsec.runtime_agent.resources -}}
+{{- $req := dig "requests" "memory" "" $res -}}
+{{- $lim := dig "limits" "memory" "" $res -}}
+{{- if and $req $lim (gt (float64 (include "streamsec.memoryBytes" $req)) (float64 (include "streamsec.memoryBytes" $lim))) -}}
+{{- $_ := set $res.limits "memory" $req -}}
+{{- end -}}
+{{- toYaml $res -}}
+{{- end -}}
