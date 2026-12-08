@@ -1,6 +1,6 @@
 # streamsec-agent
 
-![Version: 1.2.43](https://img.shields.io/badge/Version-1.2.43-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.1.4](https://img.shields.io/badge/AppVersion-1.1.4-informational?style=flat-square)
+![Version: 1.2.44](https://img.shields.io/badge/Version-1.2.44-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.1.4](https://img.shields.io/badge/AppVersion-1.1.4-informational?style=flat-square)
 
 Stream Security Agent Helm Chart
 
@@ -179,21 +179,21 @@ Notes:
 | streamsec.replicas | int | `1` |  |
 | streamsec.runtime_agent.affinity | object | `{}` |  |
 | streamsec.runtime_agent.enabled | bool | `false` |  |
-| streamsec.runtime_agent.image.digest | string | `"sha256:1d5bb21b42b04c411a6f0fac8de1cbd0579095278cef87c87b5a2410fbb34434"` |  |
+| streamsec.runtime_agent.image.digest | string | `"sha256:1ffe661d184f38b37c3bbcff7025957a672ef116604c968c336853ad6ca941b0"` |  |
 | streamsec.runtime_agent.image.name | string | `"runtime-agent"` |  |
 | streamsec.runtime_agent.image.pullPolicy | string | `"IfNotPresent"` |  |
-| streamsec.runtime_agent.image.tag | string | `"1.8.4"` |  |
+| streamsec.runtime_agent.image.tag | string | `"1.8.5"` |  |
 | streamsec.runtime_agent.nodeSelector | object | `{}` |  |
 | streamsec.runtime_agent.resources.requests.cpu | string | `"100m"` |  |
 | streamsec.runtime_agent.resources.requests.memory | string | `"128Mi"` |  |
 | streamsec.runtime_agent.tolerations[0].operator | string | `"Exists"` |  |
 | streamsec.runtime_agent.updateStrategy | object | `{}` |  |
 | streamsec.runtime_agent_windows.enabled | bool | `false` | Deploy the Windows HostProcess DaemonSet. |
-| streamsec.runtime_agent_windows.image.digest | string | `"sha256:b25fabd7983d2e9b18e97e966c6387f921bbde275fc020bc60c86f3e3c87616a"` | The -windows image's digest (mark-stable). |
+| streamsec.runtime_agent_windows.image.digest | string | `"sha256:b8e75281a95a2c832a8ebb6c16755ee9df534b75270a9a8a70e5c78045733f7c"` | The -windows image's digest (mark-stable). |
 | streamsec.runtime_agent_windows.image.name | string | `nil` | Unset = runtime_agent.image.name. |
 | streamsec.runtime_agent_windows.image.pullPolicy | string | `nil` | Unset = runtime_agent.image.pullPolicy. |
 | streamsec.runtime_agent_windows.image.registry | string | `nil` | Unset = the global `registry`. |
-| streamsec.runtime_agent_windows.image.tag | string | `"1.8.4-windows"` | Pinned with `digest`; override both together. |
+| streamsec.runtime_agent_windows.image.tag | string | `"1.8.5-windows"` | Pinned with `digest`; override both together. |
 | streamsec.runtime_agent_windows.resources | object | `{"requests":{"cpu":"100m","memory":"256Mi"}}` | Replaces runtime_agent.resources (null = inherit). |
 | streamsec.runtime_agent_windows.terminationGracePeriodSeconds | int | `10` | Wait before killing censor.exe. |
 | streamsec.serviceAccount.create | bool | `true` |  |
