@@ -38,7 +38,7 @@ spec:
           imagePullPolicy: {{ .Values.streamsec.runtime_agent.image.pullPolicy }}
           {{- with .Values.streamsec.runtime_agent.resources }}
           resources:
-            {{- toYaml . | nindent 12 }}
+            {{- include "streamsec.runtimeAgentResources" $ | nindent 12 }}
           {{- end }}
           env:
             {{- include "streamsec.runtimeAgentEnv" (dict "root" $ "responseActions" .Values.streamsec.runtime_agent.responseActionsEnabled) | nindent 12 }}
