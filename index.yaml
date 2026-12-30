@@ -234,6 +234,16 @@ entries:
   streamsec-agent:
   - apiVersion: v2
     appVersion: 1.1.4
+    created: "2026-12-30T17:02:08.518713145Z"
+    description: Stream Security Agent Helm Chart
+    digest: d3b889962c497af346db71a43918e00ead71cd8557ee7aa010768c620c3c8d35
+    name: streamsec-agent
+    type: application
+    urls:
+    - https://github.com/lightlytics/helm-charts/releases/download/streamsec-agent-1.2.46/streamsec-agent-1.2.46.tgz
+    version: 1.2.46
+  - apiVersion: v2
+    appVersion: 1.1.4
     created: "2026-12-28T21:40:33.84838806Z"
     description: Stream Security Agent Helm Chart
     digest: 6d0be5f8f62076be928d5a0559087bdeed6e1444eba40a9f6b5ce8965827cfb4
@@ -1802,4 +1812,4 @@ entries:
     urls:
     - https://github.com/lightlytics/helm-charts/releases/download/streamsec-agent-1.0.0/streamsec-agent-1.0.0.tgz
     version: 1.0.0
-generated: "2026-12-28T21:40:33.84859537Z"
+generated: "2026-12-30T17:02:08.518921339Z"
